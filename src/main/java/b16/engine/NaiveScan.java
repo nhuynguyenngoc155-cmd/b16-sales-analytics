@@ -26,12 +26,14 @@ public final class NaiveScan extends AbstractSalesIndex {
     protected void doUpdate(int day, long v) {
         a[day - 1] = v;
         touched = 1;
+        trace(day);
     }
 
     @Override
     protected void doAppend(int day, long v) {
         a[day - 1] = v;
         touched = 1;
+        trace(day);
     }
 
     @Override
@@ -39,6 +41,7 @@ public final class NaiveScan extends AbstractSalesIndex {
         long sum = 0;
         for (int i = l - 1; i < r; i++) {
             sum += a[i];
+            trace(i + 1);
         }
         touched = r - l + 1;
         return sum;

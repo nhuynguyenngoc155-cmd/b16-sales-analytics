@@ -10,6 +10,9 @@ public abstract class AbstractSalesIndex implements SalesIndex {
     /** Lớp con gán: số ô / nút đã chạm trong thao tác hiện tại. */
     protected long touched;
     private final OpStats stats = new OpStats();
+    private final int[] traceBuf = new int[OpStats.MAX_TRACE];
+    private int traceLen;
+    private boolean traceCut;
 
     protected AbstractSalesIndex(int capacity) {
         if (capacity < 1) {
@@ -26,6 +29,20 @@ public abstract class AbstractSalesIndex implements SalesIndex {
     protected abstract long doRangeSum(int l, int r);
     protected abstract long memoryBytes();
 
+    /** Lớp con gọi mỗi khi chạm một ô / nút để ghi vết (chỉ giữ MAX_TRACE phần tử đầu). */
+    protected final void trace(int node) {
+        if (traceLen < traceBuf.length) {
+            traceBuf[traceLen++] = node;
+        } else {
+            traceCut = true;
+        }
+    }
+
+    private void resetTrace() {
+        traceLen = 0;
+        traceCut = false;
+    }
+
     // ---- API công khai ----
     @Override
     public final void build(long[] values) {
@@ -40,6 +57,7 @@ public abstract class AbstractSalesIndex implements SalesIndex {
             checkValue(values[i]);
         }
         touched = 0;
+        resetTrace();
         long t0 = System.nanoTime();
         doBuild(values);
         size = values.length;
@@ -51,6 +69,7 @@ public abstract class AbstractSalesIndex implements SalesIndex {
         checkDay(day);
         checkValue(newValue);
         touched = 0;
+        resetTrace();
         long t0 = System.nanoTime();
         doUpdate(day, newValue);
         record("update", t0);
@@ -63,10 +82,24 @@ public abstract class AbstractSalesIndex implements SalesIndex {
         }
         checkValue(value);
         touched = 0;
+        resetTrace();
         long t0 = System.nanoTime();
         doAppend(size + 1, value);
         size++;
         record("append", t0);
+    }
+
+    @Override
+    public final void removeLast() {
+        if (size <= 1) {
+            throw new IllegalStateException("cannot remove the last remaining day");
+        }
+        touched = 0;
+        resetTrace();
+        long t0 = System.nanoTime();
+        doUpdate(size, 0L); // ô cuối về 0, đúng bất biến "ô trống = 0" của append
+        size--;
+        record("removeLast", t0);
     }
 
     @Override
@@ -77,6 +110,7 @@ public abstract class AbstractSalesIndex implements SalesIndex {
         checkDay(l);
         checkDay(r);
         touched = 0;
+        resetTrace();
         long t0 = System.nanoTime();
         long sum = doRangeSum(l, r);
         record("rangeSum", t0);
@@ -105,5 +139,7 @@ public abstract class AbstractSalesIndex implements SalesIndex {
         stats.lastOperation = op;
         stats.elementsTouched = touched;
         stats.indexMemoryBytes = memoryBytes();
+        stats.trace = java.util.Arrays.copyOf(traceBuf, traceLen);
+        stats.traceTruncated = traceCut;
     }
 }

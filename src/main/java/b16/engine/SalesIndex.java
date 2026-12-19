@@ -16,6 +16,9 @@ public interface SalesIndex {
     /** Thêm một ngày mới ở cuối (ngày size()+1). */
     void append(long value);
 
+    /** Bỏ ngày cuối (hoàn tác append). Cần size() >= 2, nếu không IllegalStateException. */
+    void removeLast();
+
     /** Tổng inclusive từ ngày l đến ngày r (1 <= l <= r <= size()). Số ngày = r - l + 1. */
     long rangeSum(int l, int r);
 
