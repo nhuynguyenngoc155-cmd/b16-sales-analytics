@@ -31,8 +31,10 @@ public final class PrefixSum extends AbstractSalesIndex {
     @Override
     protected void doUpdate(int day, long v) {
         long delta = v - (prefix[day] - prefix[day - 1]); // 2 lần đọc
+        trace(day - 1);
         for (int i = day; i <= size; i++) {
             prefix[i] += delta;
+            trace(i);
         }
         touched = 2 + (size - day + 1);
     }
@@ -40,12 +42,16 @@ public final class PrefixSum extends AbstractSalesIndex {
     @Override
     protected void doAppend(int day, long v) {
         prefix[day] = prefix[day - 1] + v;
+        trace(day - 1);
+        trace(day);
         touched = 2; // 1 đọc + 1 ghi
     }
 
     @Override
     protected long doRangeSum(int l, int r) {
         touched = 2;
+        trace(l - 1);
+        trace(r);
         return prefix[r] - prefix[l - 1];
     }
 

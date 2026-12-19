@@ -39,9 +39,11 @@ public final class SegmentTree extends AbstractSalesIndex {
         int p = leaves + day - 1;
         tree[p] = v;
         touched = 1;
+        trace(p);
         for (p >>= 1; p >= 1; p >>= 1) {
             tree[p] = tree[2 * p] + tree[2 * p + 1];
             touched++;
+            trace(p);
         }
     }
 
@@ -56,12 +58,14 @@ public final class SegmentTree extends AbstractSalesIndex {
         int hi = r + leaves;
         while (lo < hi) {
             if ((lo & 1) == 1) {
+                trace(lo);
                 sum += tree[lo++];
                 touched++;
             }
             if ((hi & 1) == 1) {
                 sum += tree[--hi];
                 touched++;
+                trace(hi);
             }
             lo >>= 1;
             hi >>= 1;

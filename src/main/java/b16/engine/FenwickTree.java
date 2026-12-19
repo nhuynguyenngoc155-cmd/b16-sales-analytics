@@ -40,6 +40,7 @@ public final class FenwickTree extends AbstractSalesIndex {
         for (; i > 0; i -= i & -i) {
             sum += tree[i];
             touched++;
+            trace(i);
         }
         return sum;
     }
@@ -48,6 +49,7 @@ public final class FenwickTree extends AbstractSalesIndex {
         for (int i = day; i <= capacity; i += i & -i) {
             tree[i] += delta;
             touched++;
+            trace(i);
         }
     }
 
