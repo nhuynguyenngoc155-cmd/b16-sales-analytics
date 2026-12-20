@@ -4,6 +4,8 @@ Nhóm: Trúc Phương (engine), Bảo Phương (test, benchmark, báo cáo), Qua
 Trình bày: **20/12/2026**. Ngôn ngữ: Java 17, Maven.
 
 ## Chạy dự án
+**Mở GUI:** double-click `run.bat` (Windows, cần JDK 17+ trong PATH), hoặc NetBeans → Run Project (main class `b16.Main`).
+
 ```bash
 mvn test        # chạy toàn bộ test
 mvn compile     # biên dịch
@@ -14,7 +16,7 @@ Yêu cầu: JDK 17+, Maven 3.9+.
 | Thư mục | Nội dung | Phụ trách |
 |---|---|---|
 | `src/main/java/b16/engine` | SalesIndex, 4 chiến lược, OpStats, Factory, Command | Trúc Phương |
-| `src/main/java/b16/gui` | Dashboard Swing + JFreeChart, Observer | Quang Minh |
+| `src/main/java/b16/gui` | Dashboard Swing (vẽ biểu đồ bằng Java2D), Observer, trace động | Quang Minh |
 | `src/main/java/b16/bench` | Sinh dữ liệu, workload, BenchmarkRunner, Verifier | Bảo Phương |
 | `src/test/java/b16` | JUnit, fuzz test so với NaiveScan | Bảo Phương |
 | `data/` | Dataset sinh ra (CSV không commit) | Bảo Phương |
