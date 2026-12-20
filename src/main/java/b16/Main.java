@@ -1,7 +1,9 @@
 package b16;
 
+import b16.gui.Dashboard;
+
 public class Main {
     public static void main(String[] args) {
-        System.out.println("B16 - Live Sales Analytics with Dynamic Range Queries");
+        Dashboard.launch();
     }
 }
