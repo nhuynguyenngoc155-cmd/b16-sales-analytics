@@ -46,9 +46,12 @@ public final class BenchmarkRunner {
 
     static final String[] STRATEGIES = {"Naive", "Prefix", "Fenwick", "Segment"}; // Naive first = reference
 
+    /** Index capacity. BenchmarkBySize changes it so that it matches each input size N. */
+    static int capacity = DatasetGenerator.CAPACITY;
+
     /** >>> The only place that depends on the engine constructors. Adjust if they differ. <<< */
     static SalesIndex create(String name) {
-        int cap = DatasetGenerator.CAPACITY;
+        int cap = capacity;
         switch (name) {
             case "Naive":   return new NaiveScan(cap);
             case "Prefix":  return new PrefixSum(cap);
