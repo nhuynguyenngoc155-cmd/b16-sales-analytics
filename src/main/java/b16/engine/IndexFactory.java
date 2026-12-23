@@ -7,7 +7,9 @@ public final class IndexFactory {
         NAIVE("Naive Scan"),
         PREFIX("Prefix Sum"),
         FENWICK("Fenwick Tree"),
-        SEGMENT("Segment Tree");
+        SEGMENT("Segment Tree"),
+        SQRT("Sqrt Decomposition"),
+        LAZY_PREFIX("Lazy Prefix Sum");
 
         private final String displayName;
 
@@ -31,6 +33,8 @@ public final class IndexFactory {
             case PREFIX:  return new PrefixSum(capacity);
             case FENWICK: return new FenwickTree(capacity);
             case SEGMENT: return new SegmentTree(capacity);
+            case SQRT:         return new SqrtDecomposition(capacity);
+            case LAZY_PREFIX:  return new LazyPrefixSum(capacity);
             default: throw new IllegalArgumentException("unknown strategy " + type);
         }
     }

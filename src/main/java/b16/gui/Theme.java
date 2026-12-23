@@ -50,6 +50,8 @@ final class Theme {
             case NAIVE: return new Color(0x8B95A5);
             case PREFIX: return new Color(0xE8890C);
             case FENWICK: return new Color(0x3B6FD8);
+            case SQRT: return new Color(0x8E5BD0);
+            case LAZY_PREFIX: return new Color(0xD9568A);
             default: return new Color(0x0F9D76);
         }
     }
