@@ -179,13 +179,15 @@ final class TracePanel extends JPanel implements SalesListener {
                 case NAIVE: return "array a[1.." + cap + "]";
                 case PREFIX: return "prefix array P[0.." + cap + "], P[i] = sum of days 1..i";
                 case FENWICK: return "tree[1.." + cap + "], cell i = sum of days (i - lowbit(i), i]";
+                case SQRT: return "values a[1.." + cap + "] + one sum cell per block (ids after " + cap + ")";
+                case LAZY_PREFIX: return "values a[1.." + cap + "] + prefix P[0.." + cap + "], rebuilt lazily";
                 default: return "segment tree nodes (heap id, root = 1)";
             }
         }
 
         private void drawCells(Graphics2D g2, IndexFactory.Type type, int cap, int top,
                                Map<Integer, Integer> steps, int current) {
-            int first = type == IndexFactory.Type.PREFIX ? 0 : 1;
+            int first = (type == IndexFactory.Type.PREFIX || type == IndexFactory.Type.LAZY_PREFIX) ? 0 : 1;
             int count = cap - first + 1;
             int avail = getWidth() - 24;
             int cw = Math.max(26, Math.min(58, avail / count));
